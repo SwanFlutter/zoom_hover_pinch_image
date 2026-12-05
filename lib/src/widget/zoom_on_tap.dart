@@ -60,12 +60,13 @@ class _ZoomOnTapState extends State<ZoomOnTap>
   void initState() {
     super.initState();
     controller = TransformationController();
-    animationController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 300),
-    )..addListener(() {
-        controller.value = animation.value;
-      });
+    animationController =
+        AnimationController(
+          vsync: this,
+          duration: const Duration(milliseconds: 300),
+        )..addListener(() {
+          controller.value = animation.value;
+        });
 
     if (widget.zoomManager != null) {
       widget.zoomManager!.addListener(_onZoomManagerChanged);
@@ -143,10 +144,7 @@ class _ZoomOnTapState extends State<ZoomOnTap>
           clipBehavior: widget.clipBehavior ? Clip.hardEdge : Clip.none,
           panEnabled: false,
           scaleEnabled: false,
-          child: AspectRatio(
-            aspectRatio: aspect,
-            child: widget.child,
-          ),
+          child: AspectRatio(aspectRatio: aspect, child: widget.child),
         ),
       ),
     );

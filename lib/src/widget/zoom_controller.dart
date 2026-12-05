@@ -48,14 +48,13 @@ class ZoomController extends TransformationController {
 
   /// Initialize animation controller
   void initAnimationController(TickerProvider vsync) {
-    _animationController = AnimationController(
-      vsync: vsync,
-      duration: animationDuration,
-    )..addListener(() {
-        if (_animation != null) {
-          value = _animation!.value;
-        }
-      });
+    _animationController =
+        AnimationController(vsync: vsync, duration: animationDuration)
+          ..addListener(() {
+            if (_animation != null) {
+              value = _animation!.value;
+            }
+          });
   }
 
   /// Dispose resources

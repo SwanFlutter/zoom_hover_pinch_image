@@ -105,12 +105,13 @@ class _TouchHoverRegionState extends State<TouchHoverRegion>
   }
 
   void _updateScaleAnimation() {
-    _scaleAnimation = Tween<double>(
-      begin: widget.initialScale,
-      end: _targetScale,
-    ).animate(
-      CurvedAnimation(parent: _animationController, curve: widget.animationCurve),
-    );
+    _scaleAnimation =
+        Tween<double>(begin: widget.initialScale, end: _targetScale).animate(
+          CurvedAnimation(
+            parent: _animationController,
+            curve: widget.animationCurve,
+          ),
+        );
   }
 
   @override

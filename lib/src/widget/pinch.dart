@@ -56,12 +56,13 @@ class _PinchState extends State<Pinch> with SingleTickerProviderStateMixin {
   void initState() {
     super.initState();
     controller = SafeTransformationController();
-    animationController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 300),
-    )..addListener(() {
-        controller.value = animation.value;
-      });
+    animationController =
+        AnimationController(
+          vsync: this,
+          duration: const Duration(milliseconds: 300),
+        )..addListener(() {
+          controller.value = animation.value;
+        });
 
     if (widget.zoomManager != null) {
       widget.zoomManager!.addListener(_onZoomManagerChanged);

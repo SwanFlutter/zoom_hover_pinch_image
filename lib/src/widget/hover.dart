@@ -74,12 +74,13 @@ class _HoverState extends State<Hover> with SingleTickerProviderStateMixin {
       duration: widget.animationDuration,
     );
 
-    _scaleAnimation = Tween<double>(
-      begin: widget.initialScale,
-      end: widget.hoverScale,
-    ).animate(
-      CurvedAnimation(parent: _controller, curve: widget.animationCurve),
-    );
+    _scaleAnimation =
+        Tween<double>(
+          begin: widget.initialScale,
+          end: widget.hoverScale,
+        ).animate(
+          CurvedAnimation(parent: _controller, curve: widget.animationCurve),
+        );
 
     if (widget.zoomManager != null) {
       widget.zoomManager!.addListener(_onZoomManagerChanged);
@@ -95,12 +96,13 @@ class _HoverState extends State<Hover> with SingleTickerProviderStateMixin {
     if (oldWidget.initialScale != widget.initialScale ||
         oldWidget.hoverScale != widget.hoverScale ||
         oldWidget.animationCurve != widget.animationCurve) {
-      _scaleAnimation = Tween<double>(
-        begin: widget.initialScale,
-        end: widget.hoverScale,
-      ).animate(
-        CurvedAnimation(parent: _controller, curve: widget.animationCurve),
-      );
+      _scaleAnimation =
+          Tween<double>(
+            begin: widget.initialScale,
+            end: widget.hoverScale,
+          ).animate(
+            CurvedAnimation(parent: _controller, curve: widget.animationCurve),
+          );
     }
     if (oldWidget.zoomManager != widget.zoomManager) {
       oldWidget.zoomManager?.removeListener(_onZoomManagerChanged);

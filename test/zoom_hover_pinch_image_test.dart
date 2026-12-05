@@ -86,15 +86,13 @@ void main() {
   });
 
   group('Zoom Widget Tests', () {
-    testWidgets('Zoom widget renders child properly', (WidgetTester tester) async {
+    testWidgets('Zoom widget renders child properly', (
+      WidgetTester tester,
+    ) async {
       await tester.pumpWidget(
         const MaterialApp(
           home: Scaffold(
-            body: Zoom(
-              width: 200,
-              height: 200,
-              child: Text('Zoom Child'),
-            ),
+            body: Zoom(width: 200, height: 200, child: Text('Zoom Child')),
           ),
         ),
       );
@@ -102,7 +100,9 @@ void main() {
       expect(find.text('Zoom Child'), findsOneWidget);
     });
 
-    testWidgets('Zoom.pinch widget renders correctly', (WidgetTester tester) async {
+    testWidgets('Zoom.pinch widget renders correctly', (
+      WidgetTester tester,
+    ) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -118,7 +118,9 @@ void main() {
       expect(find.text('Pinch Child'), findsOneWidget);
     });
 
-    testWidgets('Zoom.hover widget renders correctly', (WidgetTester tester) async {
+    testWidgets('Zoom.hover widget renders correctly', (
+      WidgetTester tester,
+    ) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -134,7 +136,9 @@ void main() {
       expect(find.text('Hover Child'), findsOneWidget);
     });
 
-    testWidgets('Zoom.hoverMouseRegion widget renders correctly', (WidgetTester tester) async {
+    testWidgets('Zoom.hoverMouseRegion widget renders correctly', (
+      WidgetTester tester,
+    ) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -150,7 +154,9 @@ void main() {
       expect(find.text('Hover Mouse Region Child'), findsOneWidget);
     });
 
-    testWidgets('Zoom.zoomOnTap widget renders correctly', (WidgetTester tester) async {
+    testWidgets('Zoom.zoomOnTap widget renders correctly', (
+      WidgetTester tester,
+    ) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -166,14 +172,12 @@ void main() {
       expect(find.text('Tap Child'), findsOneWidget);
     });
 
-    testWidgets('EnhancedZoom widget renders correctly', (WidgetTester tester) async {
+    testWidgets('EnhancedZoom widget renders correctly', (
+      WidgetTester tester,
+    ) async {
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            body: EnhancedZoom(
-              child: Text('Enhanced Child'),
-            ),
-          ),
+          home: Scaffold(body: EnhancedZoom(child: Text('Enhanced Child'))),
         ),
       );
 

@@ -144,8 +144,7 @@ class _ExampleHomePageState extends State<ExampleHomePage>
                 // 3. Zoom.hover — static helper with custom animation.
                 _buildCard(
                   title: 'Zoom.hover()',
-                  subtitle:
-                      'Hover zoom + animationDuration/Curve\n(image test_3.jpg)',
+                  subtitle: 'Hover zoom + animationDuration/Curve\n(image test_3.jpg)',
                   child: Zoom.hover(
                     initialScale: 1.0,
                     zoomedScale: 1.3,
@@ -160,8 +159,7 @@ class _ExampleHomePageState extends State<ExampleHomePage>
                 // 4. Zoom.hoverMouseRegion — grows on hover.
                 _buildCard(
                   title: 'Zoom.hoverMouseRegion()',
-                  subtitle:
-                      'Grows to 300x300 on hover\n(image test_4.jpg)',
+                  subtitle: 'Grows to 300x300 on hover\n(image test_4.jpg)',
                   child: Zoom.hoverMouseRegion(
                     initialScale: 1.0,
                     zoomedScale: 2.0,
@@ -178,8 +176,7 @@ class _ExampleHomePageState extends State<ExampleHomePage>
                 // 5. Zoom.zoomOnTap — double tap zoom.
                 _buildCard(
                   title: 'Zoom.zoomOnTap() · doubleTap',
-                  subtitle:
-                      'doubleTapZoom: true, oneTapZoom: false\n(image test_5.jpg)',
+                  subtitle: 'doubleTapZoom: true, oneTapZoom: false\n(image test_5.jpg)',
                   child: Zoom.zoomOnTap(
                     zoomedScale: 2.0,
                     width: 250,
@@ -194,8 +191,7 @@ class _ExampleHomePageState extends State<ExampleHomePage>
                 // 6. Zoom.zoomOnTap — single tap zoom.
                 _buildCard(
                   title: 'Zoom.zoomOnTap() · oneTap',
-                  subtitle:
-                      'oneTapZoom: true, doubleTapZoom: false\n(image test_6.jpg)',
+                  subtitle: 'oneTapZoom: true, doubleTapZoom: false\n(image test_6.jpg)',
                   child: Zoom.zoomOnTap(
                     zoomedScale: 1.8,
                     width: 250,
@@ -210,15 +206,15 @@ class _ExampleHomePageState extends State<ExampleHomePage>
                 // 7. EnhancedZoom — ZoomConfig.forImages preset + callbacks.
                 _buildCard(
                   title: 'EnhancedZoom · forImages',
-                  subtitle:
-                      'ZoomConfig preset, double tap + pinch\n(image test_7.jpg)',
+                  subtitle: 'ZoomConfig preset, double tap + pinch\n(image test_7.jpg)',
                   child: SizedBox(
                     width: 250,
                     height: 250,
                     child: EnhancedZoom(
                       config: ZoomConfig.forImages,
                       borderRadius: BorderRadius.circular(12),
-                      onZoomChanged: (scale) => _enhancedZoomScale.value = scale,
+                      onZoomChanged: (scale) =>
+                          _enhancedZoomScale.value = scale,
                       semanticLabel: 'Enhanced zoom demo image 7',
                       child: _netImage(7),
                     ),
@@ -282,29 +278,37 @@ class _ExampleHomePageState extends State<ExampleHomePage>
                         alignment: WrapAlignment.center,
                         children: [
                           ActionChip(
-                            label: const Text('zoomToPoint',
-                                style: TextStyle(fontSize: 11)),
+                            label: const Text(
+                              'zoomToPoint',
+                              style: TextStyle(fontSize: 11),
+                            ),
                             onPressed: () => _zoomController.zoomToPoint(
                               const Offset(125, 90),
                               3.0,
                             ),
                           ),
                           ActionChip(
-                            label: const Text('toggleZoom',
-                                style: TextStyle(fontSize: 11)),
+                            label: const Text(
+                              'toggleZoom',
+                              style: TextStyle(fontSize: 11),
+                            ),
                             onPressed: () => _zoomController.toggleZoom(
                               const Offset(125, 90),
                               2.5,
                             ),
                           ),
                           ActionChip(
-                            label: const Text('resetZoom',
-                                style: TextStyle(fontSize: 11)),
+                            label: const Text(
+                              'resetZoom',
+                              style: TextStyle(fontSize: 11),
+                            ),
                             onPressed: () => _zoomController.resetZoom(),
                           ),
                           ActionChip(
-                            label: const Text('animateTo',
-                                style: TextStyle(fontSize: 11)),
+                            label: const Text(
+                              'animateTo',
+                              style: TextStyle(fontSize: 11),
+                            ),
                             onPressed: () => _zoomController.animateTo(
                               Matrix4.identity()
                                 ..rotateZ(0.08)
@@ -312,8 +316,10 @@ class _ExampleHomePageState extends State<ExampleHomePage>
                             ),
                           ),
                           ActionChip(
-                            label: const Text('isZoomed?',
-                                style: TextStyle(fontSize: 11)),
+                            label: const Text(
+                              'isZoomed?',
+                              style: TextStyle(fontSize: 11),
+                            ),
                             onPressed: () {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
@@ -435,8 +441,10 @@ class _ExampleHomePageState extends State<ExampleHomePage>
                 children: [
                   ActionChip(
                     label: const Text('zoomIn()'),
-                    onPressed: () =>
-                        _zoomManager.zoomIn(scale: 2.5, focalPoint: Offset.zero),
+                    onPressed: () => _zoomManager.zoomIn(
+                      scale: 2.5,
+                      focalPoint: Offset.zero,
+                    ),
                   ),
                   ActionChip(
                     label: const Text('zoomOut()'),
@@ -497,7 +505,7 @@ class _ExampleHomePageState extends State<ExampleHomePage>
             child: CircularProgressIndicator(
               value: progress.expectedTotalBytes != null
                   ? progress.cumulativeBytesLoaded /
-                      progress.expectedTotalBytes!
+                        progress.expectedTotalBytes!
                   : null,
             ),
           ),
@@ -538,10 +546,7 @@ class _ExampleHomePageState extends State<ExampleHomePage>
             ],
             const SizedBox(height: 8),
             child,
-            if (footer != null) ...[
-              const SizedBox(height: 8),
-              footer,
-            ],
+            if (footer != null) ...[const SizedBox(height: 8), footer],
           ],
         ),
       ),
